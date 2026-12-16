@@ -23,21 +23,101 @@ function nav(){
 }
 function adminPanel(){const on=isAdmin;$("admin").style.display=on?"block":"none";if(on){$("aTitle").value=hero.title;$("aSub").value=hero.sub}}
 function chips(){const c=$("chips");c.innerHTML="";cats.forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",k===cat);b.onclick=()=>{cat=k;chips();render()};c.appendChild(b)})}
-function render(){
-  const g=$("pg");g.innerHTML="";let n=0;
-  posts.forEach(p=>{
-    if(cat!=="الكل"&&p.cat!==cat)return;n++;
-    const d=document.createElement("article");d.className="post";
-    if(p.img&&p.img.startsWith("data:image/")){const i=document.createElement("img");i.src=p.img;i.alt=p.title;d.appendChild(i)}
-    const b=document.createElement("div");b.className="pb";
-    const t=document.createElement("span");t.className="tag";t.textContent=p.cat;
-    const h=document.createElement("h3");h.textContent=p.title;
-    const x=document.createElement("p");x.textContent=p.text;
-    b.append(t,h,x);
-    if(isAdmin&&p.id){const r=document.createElement("button");r.className="del";r.textContent="حذف";r.onclick=async()=>{if(!confirm("حذف هذا المنشور؟"))return;try{await remove(ref(db,"posts/"+p.id));await load()}catch(e){toast("تعذّر الحذف")}};b.appendChild(r)}
-    d.appendChild(b);g.appendChild(d);
+function openArticle(p) {
+  const dlg = $("articleDlg");
+  if (!dlg) return;
+  const img = $("aImg");
+  if (p.img && p.img.startsWith("data:image/")) {
+    img.src = p.img;
+    img.alt = p.title;
+    img.hidden = false;
+  } else {
+    img.hidden = true;
+    img.removeAttribute("src");
+  }
+  $("aCat").textContent = p.cat;
+  $("aTitleView").textContent = p.title;
+  $("aBody").textContent = p.text; // white-space: pre-line يحافظ على فواصل الأسطر
+  dlg.showModal();
+}
+
+const aClose = $("aClose");
+if (aClose) aClose.onclick = () => $("articleDlg").close();
+const articleDlg = $("articleDlg");
+if (articleDlg) {
+  articleDlg.addEventListener("click", (e) => {
+    if (e.target === articleDlg) articleDlg.close();
   });
-  $("empty").hidden=n>0;
+}function render() {
+const g = $("pg");
+g.innerHTML = "";
+let n = 0;
+
+posts.forEach(p => {
+if (cat !== "الكل" && p.cat !== cat) return;
+n++;
+
+const isLong = p.cat === "مقال" || (p.text && p.text.length > 160);
+const d = document.createElement("article");
+d.className = "post" + (isLong ? " is-article" : "");
+
+if (p.img && p.img.startsWith("data:image/")) {
+  const i = document.createElement("img");
+  i.src = p.img;
+  i.alt = p.title;
+  i.style.cursor = "pointer";
+  i.onclick = () => openArticle(p);
+  d.appendChild(i);
+}
+
+const b = document.createElement("div");
+b.className = "pb";
+
+const t = document.createElement("span");
+t.className = "tag";
+t.textContent = p.cat;
+
+const h = document.createElement("h3");
+h.textContent = p.title;
+h.style.cursor = "pointer";
+h.onclick = () => openArticle(p);
+
+const x = document.createElement("p");
+x.textContent = isLong ? p.text.slice(0, 140) + "..." : p.text;
+
+b.append(t, h, x);
+
+if (isLong) {
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "read-more";
+  more.textContent = "اقرأ المقال كامل ←";
+  more.onclick = () => openArticle(p);
+  b.appendChild(more);
+}
+
+if (isAdmin && p.id) {
+  const r = document.createElement("button");
+  r.className = "del";
+  r.textContent = "حذف";
+  r.onclick = async (e) => {
+    e.stopPropagation();
+    if (!confirm("حذف هذا المنشور؟")) return;
+    try {
+      await remove(ref(db, "posts/" + p.id));
+      await load();
+    } catch (err) {
+      toast("تعذّر الحذف");
+    }
+  };
+  b.appendChild(r);
+}
+
+d.appendChild(b);
+g.appendChild(d);
+});
+
+$("empty").hidden = n > 0;
 }
 async function load(){
   if(!ready){head();render();return}
