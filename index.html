@@ -74,7 +74,8 @@
     <button class="btn tealb full" id="saveHero">حفظ العنوان والنص</button>
     <hr class="full" style="width:100%;border:none;border-top:1px solid var(--line)">
     <label>عنوان المنشور<input id="pTitle"></label>
-    <label>التصنيف<select id="pCat"><option>إرشاد</option><option>نصيحة</option><option>خبر</option><option>حقيقة</option></select></label>
+    <label>التصنيف<select id="pCat"><option>إرشاد</option><option>نصيحة</option><option>خبر</option><option>حقيقة</option>
+    <option>مقال</option></select></label>
     <label class="full">النص<textarea id="pText"></textarea></label>
     <label class="full">صورة (اختياري)<input type="file" id="pImg" accept="image/*"></label>
     <button class="btn tealb full" id="addPost">نشر المنشور</button>
@@ -200,5 +201,12 @@
   openSection(location.hash.replace("#", "") || "home", false);
 })();
 </script>
+  <dialog id="articleDlg" class="article-dlg">
+  <button class="btn sm article-close" id="aClose" type="button">إغلاق ✕</button>
+  <img id="aImg" alt="" hidden>
+  <span class="tag" id="aCat"></span>
+  <h2 id="aTitleView"></h2>
+  <div id="aBody" class="article-body"></div>
+</dialog>
 </body>
 </html>
