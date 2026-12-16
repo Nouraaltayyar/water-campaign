@@ -1,4 +1,84 @@
-<p class="empty" id="empty" hidden>لا يوجد محتوى في هذا التصنيف بعد.</p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أغلى من الذهب — حملة ترشيد المياه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+<nav><div class="nav">
+  <div class="brand"><img src="assets/logo.png" alt="" width="24" height="34">أغلى من <span class="gl">الذهب</span></div>
+  <div class="navr" id="navr"></div>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap hg">
+    <div>
+      <h1 id="hTitle"></h1>
+      <p class="lede" id="hSub"></p>
+      <a href="#posts" class="btn gold">تصفح الإرشادات</a>
+    </div>
+    <div class="hv"><img class="hlogo" src="assets/logo.png" alt="شعار حملة أغلى من الذهب"></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45V90H0Z" fill="var(--sand)"/><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45" fill="none" stroke="#CEA245" stroke-width="2.5"/></svg>
+</header>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="sh">
+    <p class="k">من نحن</p>
+    <h2>حملة توعوية لترشيد المياه</h2>
+    <p>نعزز ثقافة المحافظة على المياه، ونرسخ الاستهلاك المسؤول بوصف الماء موردًا وطنيًا لا يُقدَّر بثمن.</p>
+  </div>
+  <ol class="steps">
+    <li><a href="#posts"><span class="n">١</span><div><b>تعرّف</b><p>اقرأ الإرشادات والنصائح العملية لترشيد المياه.</p></div></a></li>
+    <li><a href="#quiz"><span class="n">٢</span><div><b>اختبر معلوماتك</b><p>خمسة أسئلة سريعة عن الماء وعاداتنا اليومية.</p></div></a></li>
+    <li><a href="#pledge"><span class="n">٣</span><div><b>اترك أثرًا</b><p>اختر سلوكًا تلتزم به وأعلن تعهدك.</p></div></a></li>
+  </ol>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div class="sh"><h2>الماء مورد وطني لا يُقدَّر بثمن</h2></div>
+  <div class="sg">
+    <div class="card"><b>الرؤية</b><p>مجتمع يقدّر الماء ويحميه للأجيال القادمة.</p></div>
+    <div class="card"><b>الرسالة</b><p>رفع الوعي بالممارسات المسؤولة وتشجيع المشاركة المجتمعية في حماية مواردنا المائية.</p></div>
+    <div class="card"><b>الأهداف</b><p>ترشيد الاستهلاك، دعم الاستدامة، حماية الموارد الوطنية، وتحويل الوعي إلى سلوك يومي.</p></div>
+   
+  </div>
+  <h3 class="vh">قيمنا</h3>
+  <div class="vg">
+    <div class="card"><b>الاستدامة</b><p>نحمي الماء اليوم ليبقى غدًا.</p></div>
+    <div class="card"><b>المسؤولية</b><p>كل قطرة تبدأ بقرار مسؤول.</p></div>
+    <div class="card"><b>الوعي</b><p>المعرفة تقود إلى سلوك مستدام.</p></div>
+    <div class="card"><b>المشاركة المجتمعية</b><p>معًا نصنع أثرًا يتجاوز الفرد.</p></div>
+    <div class="card"><b>حماية الموارد</b><p>مواردنا الوطنية أمانة للأجيال.</p></div>
+  </div>
+</div></section>
+
+<div id="admin"><div class="wrap">
+  <h2>لوحة الأدمن — أضف محتوى جديد</h2>
+  <div class="fg">
+    <label class="full">عنوان الصفحة الرئيسي<input id="aTitle"></label>
+    <label class="full">النص التعريفي<textarea id="aSub"></textarea></label>
+    <button class="btn tealb full" id="saveHero">حفظ العنوان والنص</button>
+    <hr class="full" style="width:100%;border:none;border-top:1px solid var(--line)">
+    <label>عنوان المنشور<input id="pTitle"></label>
+    <label>التصنيف<select id="pCat"><option>إرشاد</option><option>نصيحة</option><option>خبر</option><option>حقيقة</option></select></label>
+    <label class="full">النص<textarea id="pText"></textarea></label>
+    <label class="full">صورة (اختياري)<input type="file" id="pImg" accept="image/*"></label>
+    <button class="btn tealb full" id="addPost">نشر المنشور</button>
+  </div>
+</div></div>
+
+<section id="posts"><div class="wrap">
+  <div class="sh"><p class="k">الإرشادات والمحتوى</p><h2>خطوات صغيرة، أثر كبير</h2></div>
+  <div class="chips" id="chips"></div>
+  <div class="pg" id="pg"></div>
+  <p class="empty" id="empty" hidden>لا يوجد محتوى في هذا التصنيف بعد.</p>
 </div></section>
 
 <section class="quiz" id="quiz"><div class="wrap">
@@ -47,7 +127,7 @@
     <p style="margin:0;font-size:.82rem">الأدمن يدخل من هنا بالحساب اللي أُعطي له.</p>
   </form>
   <div class="msg" id="lmsg"></div>
-  <button class="btn sm" id="dClose" type="button" style="background:none;border-color:var(—line)">إغلاق</button>
+  <button class="btn sm" id="dClose" type="button" style="background:none;border-color:var(--line)">إغلاق</button>
 </dialog>
 <div id="toast"></div>
 
