@@ -13,51 +13,58 @@
 <body>
 <nav><div class="nav">
   <div class="brand"><img src="assets/logo.png" alt="" width="24" height="34">أغلى من <span class="gl">الذهب</span></div>
+  <div class="nav-links" id="pageTabs" role="tablist" aria-label="أقسام الموقع">
+    <button type="button" class="nav-tab active" data-page-btn="home" aria-selected="true">الرئيسية</button>
+    <button type="button" class="nav-tab" data-page-btn="posts" aria-selected="false">الإرشادات</button>
+    <button type="button" class="nav-tab" data-page-btn="quiz" aria-selected="false">اختبر معلوماتك</button>
+    <button type="button" class="nav-tab" data-page-btn="pledge" aria-selected="false">اترك أثرًا</button>
+  </div>
   <div class="navr" id="navr"></div>
 </div></nav>
 
-<header class="hero">
-  <div class="wrap hg">
-    <div>
-      <h1 id="hTitle"></h1>
-      <p class="lede" id="hSub"></p>
-      <a href="#posts" class="btn gold">تصفح الإرشادات</a>
+<div class="page-view" data-page="home">
+  <header class="hero">
+    <div class="wrap hg">
+      <div>
+        <h1 id="hTitle"></h1>
+        <p class="lede" id="hSub"></p>
+        <a href="#posts" class="btn gold" data-go-page="posts">تصفح الإرشادات</a>
+      </div>
+      <div class="hv"><img class="hlogo" src="assets/logo.png" alt="شعار حملة أغلى من الذهب"></div>
     </div>
-    <div class="hv"><img class="hlogo" src="assets/logo.png" alt="شعار حملة أغلى من الذهب"></div>
-  </div>
-  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45V90H0Z" fill="var(--sand)"/><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45" fill="none" stroke="#CEA245" stroke-width="2.5"/></svg>
-</header>
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45V90H0Z" fill="var(--sand)"/><path d="M0 40C240 90 480 0 720 30C960 60 1200 10 1440 45" fill="none" stroke="#CEA245" stroke-width="2.5"/></svg>
+  </header>
 
-<section class="about" id="about"><div class="wrap">
-  <div class="sh">
-    <p class="k">من نحن</p>
-    <h2>حملة توعوية لترشيد المياه</h2>
-    <p>نعزز ثقافة المحافظة على المياه، ونرسخ الاستهلاك المسؤول بوصف الماء موردًا وطنيًا لا يُقدَّر بثمن.</p>
-  </div>
-  <ol class="steps">
-    <li><a href="#posts"><span class="n">١</span><div><b>تعرّف</b><p>اقرأ الإرشادات والنصائح العملية لترشيد المياه.</p></div></a></li>
-    <li><a href="#quiz"><span class="n">٢</span><div><b>اختبر معلوماتك</b><p>خمسة أسئلة سريعة عن الماء وعاداتنا اليومية.</p></div></a></li>
-    <li><a href="#pledge"><span class="n">٣</span><div><b>اترك أثرًا</b><p>اختر سلوكًا تلتزم به وأعلن تعهدك.</p></div></a></li>
-  </ol>
-</div></section>
+  <section class="about" id="about"><div class="wrap">
+    <div class="sh">
+      <p class="k">من نحن</p>
+      <h2>حملة توعوية لترشيد المياه</h2>
+      <p>نعزز ثقافة المحافظة على المياه، ونرسخ الاستهلاك المسؤول بوصف الماء موردًا وطنيًا لا يُقدَّر بثمن.</p>
+    </div>
+    <ol class="steps">
+      <li><a href="#posts" data-go-page="posts"><span class="n">١</span><div><b>تعرّف</b><p>اقرأ الإرشادات والنصائح العملية لترشيد المياه.</p></div></a></li>
+      <li><a href="#quiz" data-go-page="quiz"><span class="n">٢</span><div><b>اختبر معلوماتك</b><p>خمسة أسئلة سريعة عن الماء وعاداتنا اليومية.</p></div></a></li>
+      <li><a href="#pledge" data-go-page="pledge"><span class="n">٣</span><div><b>اترك أثرًا</b><p>اختر سلوكًا تلتزم به وأعلن تعهدك.</p></div></a></li>
+    </ol>
+  </div></section>
 
-<section class="why"><div class="wrap">
-  <div class="sh"><h2>الماء مورد وطني لا يُقدَّر بثمن</h2></div>
-  <div class="sg">
-    <div class="card"><b>الرؤية</b><p>مجتمع يقدّر الماء ويحميه للأجيال القادمة.</p></div>
-    <div class="card"><b>الرسالة</b><p>رفع الوعي بالممارسات المسؤولة وتشجيع المشاركة المجتمعية في حماية مواردنا المائية.</p></div>
-    <div class="card"><b>الأهداف</b><p>ترشيد الاستهلاك، دعم الاستدامة، حماية الموارد الوطنية، وتحويل الوعي إلى سلوك يومي.</p></div>
-   
-  </div>
-  <h3 class="vh">قيمنا</h3>
-  <div class="vg">
-    <div class="card"><b>الاستدامة</b><p>نحمي الماء اليوم ليبقى غدًا.</p></div>
-    <div class="card"><b>المسؤولية</b><p>كل قطرة تبدأ بقرار مسؤول.</p></div>
-    <div class="card"><b>الوعي</b><p>المعرفة تقود إلى سلوك مستدام.</p></div>
-    <div class="card"><b>المشاركة المجتمعية</b><p>معًا نصنع أثرًا يتجاوز الفرد.</p></div>
-    <div class="card"><b>حماية الموارد</b><p>مواردنا الوطنية أمانة للأجيال.</p></div>
-  </div>
-</div></section>
+  <section class="why"><div class="wrap">
+    <div class="sh"><h2>الماء مورد وطني لا يُقدَّر بثمن</h2></div>
+    <div class="sg">
+      <div class="card"><b>الرؤية</b><p>مجتمع يقدّر الماء ويحميه للأجيال القادمة.</p></div>
+      <div class="card"><b>الرسالة</b><p>رفع الوعي بالممارسات المسؤولة وتشجيع المشاركة المجتمعية في حماية مواردنا المائية.</p></div>
+      <div class="card"><b>الأهداف</b><p>ترشيد الاستهلاك، دعم الاستدامة، حماية الموارد الوطنية، وتحويل الوعي إلى سلوك يومي.</p></div>
+    </div>
+    <h3 class="vh">قيمنا</h3>
+    <div class="vg">
+      <div class="card"><b>الاستدامة</b><p>نحمي الماء اليوم ليبقى غدًا.</p></div>
+      <div class="card"><b>المسؤولية</b><p>كل قطرة تبدأ بقرار مسؤول.</p></div>
+      <div class="card"><b>الوعي</b><p>المعرفة تقود إلى سلوك مستدام.</p></div>
+      <div class="card"><b>المشاركة المجتمعية</b><p>معًا نصنع أثرًا يتجاوز الفرد.</p></div>
+      <div class="card"><b>حماية الموارد</b><p>مواردنا الوطنية أمانة للأجيال.</p></div>
+    </div>
+  </div></section>
+</div>
 
 <div id="admin"><div class="wrap">
   <h2>لوحة الأدمن — أضف محتوى جديد</h2>
@@ -74,19 +81,19 @@
   </div>
 </div></div>
 
-<section id="posts"><div class="wrap">
+<section class="page-view" data-page="posts" id="posts" hidden><div class="wrap">
   <div class="sh"><p class="k">الإرشادات والمحتوى</p><h2>خطوات صغيرة، أثر كبير</h2></div>
   <div class="chips" id="chips"></div>
   <div class="pg" id="pg"></div>
   <p class="empty" id="empty" hidden>لا يوجد محتوى في هذا التصنيف بعد.</p>
 </div></section>
 
-<section class="quiz" id="quiz"><div class="wrap">
+<section class="quiz page-view" data-page="quiz" id="quiz" hidden><div class="wrap">
   <div class="sh"><p class="k">تفاعل معنا</p><h2>اختبر معلوماتك</h2></div>
   <div class="qbox" id="qbox" aria-live="polite"></div>
 </div></section>
 
-<section class="pledge" id="pledge"><div class="wrap"><div class="ppanel">
+<section class="pledge page-view" data-page="pledge" id="pledge" hidden><div class="wrap"><div class="ppanel">
   <p class="pk">اترك أثرًا</p>
   <h2>تعهد أن تكون قطرة تغيير</h2>
   <p class="pd">اختر سلوكًا واحدًا تلتزم به للمحافظة على الماء. تعهدك رسالة تذكير لك بأن التغيير يبدأ بخطوة.</p>
@@ -135,5 +142,63 @@
 <script src="firebase-config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/extras.js"></script>
+<script>
+(function () {
+  var views = document.querySelectorAll(".page-view");
+  var navBtns = document.querySelectorAll("[data-page-btn]");
+  var goLinks = document.querySelectorAll("[data-go-page]");
+
+  function openSection(name, pushHash) {
+    var allowed = Array.prototype.map.call(views, function (v) { return v.dataset.page; });
+    var target = allowed.indexOf(name) !== -1 ? name : "home";
+
+    Array.prototype.forEach.call(views, function (v) {
+      v.hidden = v.dataset.page !== target;
+    });
+
+    Array.prototype.forEach.call(navBtns, function (btn) {
+      var active = btn.dataset.pageBtn === target;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    if (pushHash && history.replaceState) {
+      history.replaceState(null, "", target === "home" ? "#home" : "#" + target);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  Array.prototype.forEach.call(navBtns, function (btn) {
+    btn.addEventListener("click", function () {
+      openSection(btn.dataset.pageBtn, true);
+    });
+  });
+
+  Array.prototype.forEach.call(goLinks, function (link) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openSection(link.dataset.goPage, true);
+    });
+  });
+
+  document.addEventListener("click", function (ev) {
+    var anchor = ev.target.closest("a[href^='#']");
+    if (!anchor) return;
+    var hashName = anchor.getAttribute("href").slice(1);
+    var exists = Array.prototype.some.call(views, function (v) { return v.dataset.page === hashName; });
+    if (exists) {
+      ev.preventDefault();
+      openSection(hashName, true);
+    }
+  });
+
+  window.addEventListener("hashchange", function () {
+    openSection(location.hash.replace("#", ""), false);
+  });
+
+  openSection(location.hash.replace("#", "") || "home", false);
+})();
+</script>
 </body>
 </html>
