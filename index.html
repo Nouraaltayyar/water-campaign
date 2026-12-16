@@ -15,7 +15,7 @@
     <input id="pName" placeholder="اكتب اسمك" maxlength="40" autocomplete="name">
     <label for="pPledge">أتعهد بأن...</label>
     <input id="pPledge" placeholder="مثال: أغلق الصنبور عند عدم الحاجة" maxlength="120" required>
-    <button class="btn pbtn" type="submit">أعلن تعهدي </button>
+    <button class="btn pbtn" type="submit">أعلن تعهدي 💧</button>
   </form>
   <div class="pdone" id="pdone" hidden>
     <p class="pn" id="pdName"></p>
@@ -39,3 +39,21 @@
     <input id="sEmail" placeholder="الإيميل" type="email" autocomplete="email" required>
     <input id="sPass" placeholder="كلمة المرور (6 خانات على الأقل)" type="password" autocomplete="new-password" required>
     <button class="btn gold" type="submit">إنشاء الحساب</button>
+  </form>
+  <form id="fLogin" class="f">
+    <input id="lEmail" placeholder="الإيميل / اسم المستخدم" type="email" autocomplete="email" required>
+    <input id="lPass" placeholder="كلمة المرور" type="password" autocomplete="current-password" required>
+    <button class="btn gold" type="submit">دخول</button>
+    <p style="margin:0;font-size:.82rem">الأدمن يدخل من هنا بالحساب اللي أُعطي له.</p>
+  </form>
+  <div class="msg" id="lmsg"></div>
+  <button class="btn sm" id="dClose" type="button" style="background:none;border-color:var(—line)">إغلاق</button>
+</dialog>
+<div id="toast"></div>
+
+<script src="data/data.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>
