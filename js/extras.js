@@ -133,5 +133,61 @@
       img.onerror = function () { out(draw(null)); };
       img.src = "assets/logo.png";
     });
+    /* ===== التنقّل بين الأقسام كصفحات داخل index.html ===== */
+var views = document.querySelectorAll(".page-view");
+var navBtns = document.querySelectorAll("[data-page-btn]");
+var goLinks = document.querySelectorAll("[data-go-page]");
+
+function openSection(name, pushHash) {
+var allowed = Array.prototype.map.call(views, function (v) { return v.dataset.page; });
+var target = allowed.indexOf(name) !== -1 ? name : "home";
+
+Array.prototype.forEach.call(views, function (v) {
+  v.hidden = v.dataset.page !== target;
+});
+
+Array.prototype.forEach.call(navBtns, function (btn) {
+  var active = btn.dataset.pageBtn === target;
+  btn.classList.toggle("active", active);
+  btn.setAttribute("aria-selected", active ? "true" : "false");
+});
+
+if (pushHash && history.replaceState) {
+  history.replaceState(null, "", target === "home" ? "#home" : "#" + target);
+}
+
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+Array.prototype.forEach.call(navBtns, function (btn) {
+btn.addEventListener("click", function () {
+openSection(btn.dataset.pageBtn, true);
+});
+});
+
+Array.prototype.forEach.call(goLinks, function (link) {
+link.addEventListener("click", function (ev) {
+ev.preventDefault();
+openSection(link.dataset.goPage, true);
+});
+});
+
+// أي رابط داخل المحتوى يشير إلى #posts أو #quiz أو #pledge يفتح القسم مباشرة
+document.addEventListener("click", function (ev) {
+var anchor = ev.target.closest("a[href^='#']");
+if (!anchor) return;
+var hashName = anchor.getAttribute("href").slice(1);
+var exists = Array.prototype.some.call(views, function (v) { return v.dataset.page === hashName; });
+if (exists) {
+ev.preventDefault();
+openSection(hashName, true);
+}
+});
+
+window.addEventListener("hashchange", function () {
+openSection(location.hash.replace("#", ""), false);
+});
+
+openSection(location.hash.replace("#", "") || "home", false);
   };
 })();
