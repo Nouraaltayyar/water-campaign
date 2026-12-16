@@ -59,3 +59,29 @@
 .pdone .pn{color:var(--gold);font-weight:800;margin:0 0 6px;min-height:1.2em}
 .pdone .pq{font-size:1.4rem;font-weight:800;color:var(--teal);line-height:1.7;margin:8px 0}
 .pdone .sub{color:var(--soft);line-height:1.8;margin:12px 0 20px}
+
+
+
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.nav-tab.active {
+  background: var(--gold, #CEA245);
+  color: #fff;
+}
