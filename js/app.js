@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i);
 const cfg=window.FIREBASE_CONFIG||{};
 let ready=!!cfg.apiKey&&!cfg.apiKey.startsWith("YOUR");
 let initializeApp,getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,getDatabase,ref,get,set,push,remove;
-const cats=["الكل","إرشاد","نصيحة","خبر","حقيقة"];
+const cats=["الكل","مقال","إرشاد","نصيحة","خبر","حقيقة"];
 const seed=window.SITE_DATA;
 let auth,db,me=null,isAdmin=false,cat="الكل",hero={...seed.hero},posts=[...seed.posts];
 
