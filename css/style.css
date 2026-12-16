@@ -81,3 +81,64 @@ footer{background:var(--deep2);color:rgba(251,249,243,.7);padding:30px 0;font-si
 :root[data-theme="dark"] .tag,:root[data-theme="dark"] .tealb{color:#0A2238}
 
 .hero h1 em{font-style:normal;color:var(--gold)}
+/* إضافات: من نحن + الاختبار + التعهد */
+:root{--warm:#F3EBDB}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--warm:#12304A}}
+:root[data-theme="dark"]{--warm:#12304A}
+
+/* من نحن */
+.about{background:var(--paper)}
+.about .sh>p:not(.k){color:var(--soft);line-height:1.9;margin:12px 0 0}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
+.steps li{position:relative}
+.steps a{display:flex;gap:14px;align-items:flex-start;height:100%;padding:18px;text-decoration:none;color:inherit;background:var(--sand);border:1px solid var(--line);border-radius:16px;transition:transform .15s,border-color .2s}
+.steps a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.steps .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0A2238;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.steps b{display:block;font-size:1.05rem;margin-bottom:4px}
+.steps p{margin:0;color:var(--soft);font-size:.9rem;line-height:1.7}
+@media(min-width:560px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:18px}
+  .steps a{flex-direction:column;align-items:center;text-align:center;padding:26px 16px}
+  .steps li:not(:last-child)::after{content:"←";position:absolute;left:-17px;top:40px;color:var(--gold);font-weight:800;font-size:1.2rem}
+}
+
+/* الاختبار */
+.quiz{background:var(--sand)}
+.qbox{max-width:680px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px 22px}
+.qbox [hidden]{display:none}
+.qprog{display:flex;justify-content:space-between;color:var(--soft);font-size:.86rem;font-weight:700;margin-bottom:10px}
+.qbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qq{font-size:1.2rem;line-height:1.6;margin:0 0 18px}
+.qopts{display:grid;gap:10px}
+.qopt{text-align:start;font:inherit;font-weight:600;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.qopt:not(:disabled):hover{border-color:var(--gold)}
+.qopt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.qopt.ok{border-color:#2E8B57;background:rgba(46,139,87,.14)}
+.qopt.bad{border-color:#B5483A;background:rgba(181,72,58,.14)}
+.qexp{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--sand);color:var(--soft);line-height:1.8;font-size:.92rem}
+.qnext{margin-top:16px}
+.qres{text-align:center;padding:10px 0}
+.qscore{font-size:3rem;font-weight:900;color:var(--teal)}
+.qres p{color:var(--soft);line-height:1.8;margin:8px 0 20px}
+.qrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.out{background:transparent;border-color:var(--line);color:var(--ink)}
+
+/* اترك أثرًا */
+.pledge{background:var(--paper)}
+.ppanel{background:var(--warm);border-radius:28px;padding:34px 20px}
+.pk{color:var(--gold);font-weight:800;margin:0 0 6px}
+.ppanel h2{margin:0 0 14px;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.35;color:var(--teal);font-weight:800}
+.pd{color:var(--soft);line-height:2;margin:0 0 28px;max-width:46ch}
+.pcard,.pdone{background:var(--paper);border-radius:22px;padding:24px 20px;max-width:560px;box-shadow:0 10px 30px rgba(16,51,82,.06)}
+.pcard{display:flex;flex-direction:column;gap:10px}
+.pcard[hidden],.pdone[hidden]{display:none}
+.pcard label{font-weight:800;color:var(--teal);margin-top:6px}
+.pcard input{font:inherit;padding:16px 18px;border-radius:20px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.pcard input:focus{outline:none;border-color:var(--gold)}
+.pbtn{margin-top:10px;justify-content:center;background:var(--gold);color:#0A2238;font-size:1.05rem;padding:16px 26px}
+.pbtn:hover{background:#D9AC5C}
+.pdone{text-align:center}
+.pdone .pn{color:var(--gold);font-weight:800;margin:0 0 6px;min-height:1.2em}
+.pdone .pq{font-size:1.4rem;font-weight:800;color:var(--teal);line-height:1.7;margin:8px 0}
+.pdone .sub{color:var(--soft);line-height:1.8;margin:12px 0 20px}
