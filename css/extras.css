@@ -85,3 +85,64 @@
   background: var(--gold, #CEA245);
   color: #fff;
 }
+/* ===== تنسيق المنيو العلوي في سطر واحد ===== */
+.nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: nowrap;
+gap: 8px;
+}
+
+.nav .brand {
+display: flex;
+align-items: center;
+gap: 6px;
+white-space: nowrap;
+flex-shrink: 0;
+font-size: 0.95rem;
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+flex-wrap: nowrap;
+gap: 4px;
+overflow-x: auto;
+scrollbar-width: none; /* Firefox /
+-ms-overflow-style: none; / IE/Edge */
+padding: 2px 0;
+}
+
+.nav-links::-webkit-scrollbar {
+display: none; /* Chrome/Safari */
+}
+
+.nav-tab {
+background: transparent;
+border: 1px solid transparent;
+color: inherit;
+padding: 5px 10px;
+border-radius: 999px;
+font: inherit;
+font-size: 0.82rem;
+white-space: nowrap;
+flex-shrink: 0;
+cursor: pointer;
+}
+
+.nav-tab.active {
+background: var(--gold, #CEA245);
+color: #fff;
+}
+
+.navr {
+flex-shrink: 0;
+white-space: nowrap;
+}
+
+.navr .btn {
+white-space: nowrap;
+padding: 6px 10px;
+font-size: 0.8rem;
+}
