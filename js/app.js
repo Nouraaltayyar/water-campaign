@@ -24,39 +24,54 @@ function nav(){
 function adminPanel(){const on=isAdmin;$("admin").style.display=on?"block":"none";if(on){$("aTitle").value=hero.title;$("aSub").value=hero.sub}}
 function chips(){const c=$("chips");c.innerHTML="";cats.forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",k===cat);b.onclick=()=>{cat=k;chips();render()};c.appendChild(b)})}
 function openArticle(p) {
-const dlg = $("articleDlg");
-if (!dlg) return;
+  const dlg = $("articleDlg");
+  if (!dlg) return;
 
-const img = $("aImg");
-if (img) {
-if (p.img && p.img.startsWith("data:image/")) {
-img.src = p.img;
-img.alt = p.title || "";
-img.hidden = false;
-} else {
-img.hidden = true;
-img.removeAttribute("src");
-}
-}
+  const img = $("aImg");
+  if (img) {
+    if (p.img && p.img.startsWith("data:image/")) {
+      img.src = p.img;
+      img.alt = p.title || "";
+      img.hidden = false;
+    } else {
+      img.hidden = true;
+      img.removeAttribute("src");
+    }
+  }
 
-if ($("aCat")) $("aCat").textContent = p.cat || "مقال";
-if ($("aTitleView")) $("aTitleView").textContent = p.title || "";
-if ($("aBody")) $("aBody").textContent = p.text || "";
+  if ($("aCat")) $("aCat").textContent = p.cat || "مقال";
+  if ($("aTitleView")) $("aTitleView").textContent = p.title || "";
+  if ($("aBody")) $("aBody").textContent = p.text || "";
 
-const closeBtn = $("aClose");
-if (closeBtn) {
-closeBtn.onclick = (e) => {
-e.preventDefault();
-e.stopPropagation();
-dlg.close();
-};
-}
+  const closeDlg = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    try {
+      dlg.close();
+    } catch (_) {
+      dlg.removeAttribute("open");
+    }
+  };
 
-dlg.onclick = (e) => {
-if (e.target === dlg) dlg.close();
-};
+  const closeBtn = $("aClose");
+  if (closeBtn) {
+    closeBtn.onpointerup = closeDlg;
+    closeBtn.onclick = closeDlg;
+  }
 
-if (!dlg.open) dlg.showModal();
+  dlg.onclick = (e) => {
+    if (e.target === dlg) closeDlg(e);
+  };
+
+  if (!dlg.open) {
+    if (typeof dlg.showModal === "function") {
+      dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+  }
 }
 
 function render() {
