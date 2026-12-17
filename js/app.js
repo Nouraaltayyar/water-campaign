@@ -16,10 +16,18 @@ function head(){
   $("hSub").textContent=hero.sub;
 }
 function nav(){
-  const n=$("navr");n.innerHTML="";
-  if(!me){const b=document.createElement("button");b.className="btn sm gold";b.textContent="تسجيل الدخول";b.onclick=()=>$("dlg").showModal();n.appendChild(b);return}
-  const s=document.createElement("span");s.textContent=(isAdmin?"أدمن — ":"مرحبًا ")+(me.name||"");n.appendChild(s);
-  const o=document.createElement("button");o.className="btn sm ghost";o.textContent="خروج";o.onclick=()=>signOut(auth);n.appendChild(o);
+  const n=$("navr");
+  if(!n)return;
+  n.innerHTML="";
+  if(!me||!isAdmin)return;
+  const s=document.createElement("span");
+  s.textContent="أدمن — "+(me.name||"");
+  n.appendChild(s);
+  const o=document.createElement("button");
+  o.className="btn sm ghost";
+  o.textContent="خروج";
+  o.onclick=()=>signOut(auth);
+  n.appendChild(o);
 }
 function adminPanel(){const on=isAdmin;$("admin").style.display=on?"block":"none";if(on){$("aTitle").value=hero.title;$("aSub").value=hero.sub}}
 function chips(){const c=$("chips");c.innerHTML="";cats.forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",k===cat);b.onclick=()=>{cat=k;chips();render()};c.appendChild(b)})}
@@ -165,19 +173,40 @@ async function load(){
 function compress(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
 
 // ---- login / signup ----
-function tab(login){$("fLogin").hidden=!login;$("fSign").hidden=login;$("tLogin").setAttribute("aria-pressed",login);$("tSign").setAttribute("aria-pressed",!login);$("dTitle").textContent=login?"تسجيل الدخول":"إنشاء حساب";$("lmsg").textContent=""}
-$("tLogin").onclick=()=>tab(true);$("tSign").onclick=()=>tab(false);$("dClose").onclick=()=>$("dlg").close();
-$("fLogin").onsubmit=async e=>{e.preventDefault();if(!ready){$("lmsg").textContent="اربطي Firebase أول (شوفي README)";return}
-  try{await signInWithEmailAndPassword(auth,$("lEmail").value.trim(),$("lPass").value);$("dlg").close();e.target.reset()}catch(x){$("lmsg").textContent=errMsg(x)}};
-$("fSign").onsubmit=async e=>{e.preventDefault();if(!ready){$("lmsg").textContent="اربطي Firebase أول (شوفي README)";return}
-  const name=$("sName").value.trim(),phone=$("sPhone").value.trim();
-  if(!/^[0-9+\s-]{9,15}$/.test(phone)){$("lmsg").textContent="رقم الجوال غير صحيح";return}
-  try{
-    const c=await createUserWithEmailAndPassword(auth,$("sEmail").value.trim(),$("sPass").value);
-    await set(ref(db,"users/"+c.user.uid),{name,phone,email:c.user.email,createdAt:Date.now()});
-    if(me){me.name=name;nav()}
-    $("dlg").close();e.target.reset();toast("تم إنشاء حسابك");
-  }catch(x){$("lmsg").textContent=errMsg(x)}};
+const openLogin = () => {
+  const dlg = $("dlg");
+  if (!dlg) return;
+  if ($("lmsg")) $("lmsg").textContent = "";
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+};
+if ($("dClose")) {
+  $("dClose").onclick = () => {
+    const dlg = $("dlg");
+    if (!dlg) return;
+    if (typeof dlg.close === "function" && dlg.open) dlg.close();
+    dlg.removeAttribute("open");
+  };
+}
+if ($("fLogin")) {
+  $("fLogin").onsubmit = async (e) => {
+    e.preventDefault();
+    if (!ready) {
+      if ($("lmsg")) $("lmsg").textContent = "اربطي Firebase أول";
+      return;
+    }
+    try {
+      await signInWithEmailAndPassword(auth, $("lEmail").value.trim(), $("lPass").value);
+      const dlg = $("dlg");
+      if (dlg) {
+        if (typeof dlg.close === "function" && dlg.open) dlg.close();
+        dlg.removeAttribute("open");
+      }
+    } catch (err) {
+      if ($("lmsg")) $("lmsg").textContent = "بيانات الدخول غير صحيحة";
+    }
+  };
+}
 
 // ---- admin actions ----
 $("saveHero").onclick=async()=>{try{const v={title:$("aTitle").value.trim()||hero.title,sub:$("aSub").value.trim()||hero.sub};await set(ref(db,"settings/hero"),v);hero=v;head();toast("تم الحفظ")}catch(e){toast("تعذّر الحفظ")}};
@@ -187,7 +216,30 @@ $("addPost").onclick=async()=>{
   if(f){try{img=await compress(f)}catch(e){toast("تعذّر قراءة الصورة");return}if(img.length>900000){toast("الصورة كبيرة، اختاري أصغر");return}}
   try{await push(ref(db,"posts"),{cat:$("pCat").value,title:t,text:x,img,createdAt:Date.now()});$("pTitle").value="";$("pText").value="";$("pImg").value="";await load();toast("تم النشر")}catch(e){toast("تعذّر النشر")}
 };
-
+function openAdminLogin(){
+const dlg=$("dlg");
+if(!dlg)return;
+if(("lmsg"))("lmsg").textContent="";
+if(typeof dlg.showModal==="function")dlg.showModal();
+else dlg.setAttribute("open","");
+}
+if(("dClose"))("dClose").onclick=()=>{
+const dlg=$("dlg");
+if(!dlg)return;
+if(typeof dlg.close==="function"&&dlg.open)dlg.close();
+dlg.removeAttribute("open");
+};
+if(location.hash==="#admin-login")openAdminLogin();
+window.addEventListener("hashchange",()=>{if(location.hash==="#admin-login")openAdminLogin();});
+let brandClicks=0;
+const brandEl=document.querySelector(".brand");
+if(brandEl){
+brandEl.style.cursor="pointer";
+brandEl.addEventListener("click",()=>{
+brandClicks++;
+if(brandClicks>=5){brandClicks=0;openAdminLogin();}
+});
+}
 async function init(){
   if(!ready)return;
   try{
