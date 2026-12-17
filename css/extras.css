@@ -322,3 +322,9 @@ nav,
   line-height: 1.95;
   font-size: 1rem;
 }
+.article-close {
+  position: relative;
+  z-index: 5;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
