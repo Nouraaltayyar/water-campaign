@@ -24,31 +24,42 @@ function nav(){
 function adminPanel(){const on=isAdmin;$("admin").style.display=on?"block":"none";if(on){$("aTitle").value=hero.title;$("aSub").value=hero.sub}}
 function chips(){const c=$("chips");c.innerHTML="";cats.forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",k===cat);b.onclick=()=>{cat=k;chips();render()};c.appendChild(b)})}
 function openArticle(p) {
-  const dlg = $("articleDlg");
-  if (!dlg) return;
-  const img = $("aImg");
-  if (p.img && p.img.startsWith("data:image/")) {
-    img.src = p.img;
-    img.alt = p.title;
-    img.hidden = false;
-  } else {
-    img.hidden = true;
-    img.removeAttribute("src");
-  }
-  $("aCat").textContent = p.cat;
-  $("aTitleView").textContent = p.title;
-  $("aBody").textContent = p.text; // white-space: pre-line يحافظ على فواصل الأسطر
-  dlg.showModal();
+const dlg = $("articleDlg");
+if (!dlg) return;
+
+const img = $("aImg");
+if (img) {
+if (p.img && p.img.startsWith("data:image/")) {
+img.src = p.img;
+img.alt = p.title || "";
+img.hidden = false;
+} else {
+img.hidden = true;
+img.removeAttribute("src");
+}
 }
 
-const aClose = $("aClose");
-if (aClose) aClose.onclick = () => $("articleDlg").close();
-const articleDlg = $("articleDlg");
-if (articleDlg) {
-  articleDlg.addEventListener("click", (e) => {
-    if (e.target === articleDlg) articleDlg.close();
-  });
-}function render() {
+if ($("aCat")) $("aCat").textContent = p.cat || "مقال";
+if ($("aTitleView")) $("aTitleView").textContent = p.title || "";
+if ($("aBody")) $("aBody").textContent = p.text || "";
+
+const closeBtn = $("aClose");
+if (closeBtn) {
+closeBtn.onclick = (e) => {
+e.preventDefault();
+e.stopPropagation();
+dlg.close();
+};
+}
+
+dlg.onclick = (e) => {
+if (e.target === dlg) dlg.close();
+};
+
+if (!dlg.open) dlg.showModal();
+}
+
+function render() {
 const g = $("pg");
 g.innerHTML = "";
 let n = 0;
@@ -57,16 +68,18 @@ posts.forEach(p => {
 if (cat !== "الكل" && p.cat !== cat) return;
 n++;
 
-const isLong = p.cat === "مقال" || (p.text && p.text.length > 160);
+const isArticle = p.cat === "مقال";
 const d = document.createElement("article");
-d.className = "post" + (isLong ? " is-article" : "");
+d.className = "post" + (isArticle ? " is-article" : "");
 
 if (p.img && p.img.startsWith("data:image/")) {
   const i = document.createElement("img");
   i.src = p.img;
   i.alt = p.title;
-  i.style.cursor = "pointer";
-  i.onclick = () => openArticle(p);
+  if (isArticle) {
+    i.style.cursor = "pointer";
+    i.onclick = () => openArticle(p);
+  }
   d.appendChild(i);
 }
 
@@ -79,15 +92,21 @@ t.textContent = p.cat;
 
 const h = document.createElement("h3");
 h.textContent = p.title;
-h.style.cursor = "pointer";
-h.onclick = () => openArticle(p);
+if (isArticle) {
+  h.style.cursor = "pointer";
+  h.onclick = () => openArticle(p);
+}
 
 const x = document.createElement("p");
-x.textContent = isLong ? p.text.slice(0, 140) + "..." : p.text;
+if (isArticle && p.text && p.text.length > 150) {
+  x.textContent = p.text.slice(0, 150).trim() + "...";
+} else {
+  x.textContent = p.text;
+}
 
 b.append(t, h, x);
 
-if (isLong) {
+if (isArticle) {
   const more = document.createElement("button");
   more.type = "button";
   more.className = "read-more";
