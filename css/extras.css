@@ -328,3 +328,9 @@ nav,
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+/* حسابات التواصل في الفوتر */
+.fnote{margin:0 0 18px}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid rgba(251,249,243,.25);border-radius:999px;color:#FBF9F3;text-decoration:none;font-weight:600;font-size:.86rem;transition:border-color .2s,color .2s}
+.social a:hover{border-color:var(—gold);color:var(—gold)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
